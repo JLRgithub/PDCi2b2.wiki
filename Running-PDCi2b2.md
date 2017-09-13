@@ -1,8 +1,9 @@
-Each application defines a set of APIs and deployment steps to install UnLynx in multiple conodes. This can either be done locally (for testing purposes) by simply executing test.sh, or in any other set of machines, if they are able to communicate among each other.
+# Running PDCi2b2 
+PDCi2b2 is a client-server application to be deployed on two different cloud providers. The first cloud provider (also storage cloud provider) is responsible for storing encrypted aggregate-level i2b2 data. The second cloud provider (also proxy cloud provider) is responsible for helping the storage cloud provider in the   
 
 1. Depending on the architecture of the linux servers being used (default is amd64) execute:
 
-`./compileLinux.sh`
+`./compileLinux.sh` or 
 
 2. Copy the executable and example data files to each server
 
