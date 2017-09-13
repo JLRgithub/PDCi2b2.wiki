@@ -39,34 +39,23 @@ PDCi2b2 is a client-server application that requires to be deployed on two disti
 
 `./PDCi2b2 encryptCSV -f group.toml -a totalnum -i input.csv -o output.csv`
 
-3. Load the encrypted CSV file in the PostgreSQL database at the storage cloud provider server
+3. Load the encrypted CSV file in the PostgreSQL database at the SCP server
 
 ## Run Query
+PDCi2b2 allows to run SQL aggregating queries of the form `SELECT SUM(totalnum) FROM table WHERE {location_cd}* AND {time}* AND {concept_cd}* GROUP BY *` on encrypted data stored in the database at the SCP server.
 
+For example, to do so, execute on the client machine:
 
+`./PDCi2b2 -d 1 run -f group.toml -l location1,location2,.. -t time1,time2,.. -c concept1,concept2,.. -g group1,group2,... -o result.csv`
 
- github.com/lca1/unlynx/services/data/handle_data_test.go
-
-3. For each server run a "server setup" and follow the installation guide
-
-`./unlynx server setup`
-
-4. Create in your client machine (the one that will act as your client) a group.toml and append the content of all the public.toml files created during each setup.
-
-5. Start each UnLynx conode
-
-`./unlynx server -c private.toml`
-
-6. Run a query, for example:
-
-`./unlynx -d 1 -f group.toml -s "{s0, s1}" -w "{w0, 1, w1, 1}" -p "(v0 == v1 && v2 == v3)" -g "{g0, g1, g2}"`
 
 What each flag stands for:
 
 -d = debug level;
--f = group definition file;
--s = select attributes;
--w = where attributes + values;
--p = query predicate;
--g = group by attributes
+-f = servers' definition FILE (default: "group.toml");
+-l = location codes in the SQL-WHERE clause (a comma-separated list of location codes, e.g., `location1,location2`, is equivalent to the Boolean expression `location1 OR location2`);
+-t = time frames in the SQL-WHERE clause (a comma-separated list of time frames, e.g., `time1,time2`, is equivalent to the Boolean expression `time1 OR time2`);
+-c = concept codes in the SQL-WHERE clause (a comma-separated list of concept codes, e.g., `concept1,concept2`, is equivalent to the Boolean expression `concept1 OR concept2`);
+-g = attributes in the SQL-GROUPBY clause. Possible values: 'location_cd', 'concept_cd', 'time'
+-o = output CSV FILE containing the query result
 
