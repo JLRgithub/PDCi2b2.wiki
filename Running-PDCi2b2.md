@@ -10,13 +10,17 @@ PDCi2b2 is a client-server application that requires to be deployed on two disti
 
 `scp $GOPATH/src/github.com/JLRgithub/PDCi2b2/app/PDCi2b2 .`
 
-3. For each server run a "server setup" and follow the installation guide
+3. Copy the database configuration (_db.toml_) to the SCP sever and modify it according to your own database settings
+
+`scp $GOPATH/src/github.com/JLRgithub/PDCi2b2/app/db.toml .`
+
+4. For each server run a "server setup" and follow the installation guide
 
 `./PDCi2b2 server setup`
 
-4. Create in your client machine (the one that will act as your client) a group.toml and append the content of all the public.toml files created during each setup.
+5. Create in your client machine (the one that will act as your client) a group.toml and append the content of all the public.toml files created during each setup.
 
-5. Start each cloud server
+6. Start each cloud server
 
 `./PDCi2b2 server -c private.toml` or..
 
@@ -35,7 +39,10 @@ PDCi2b2 is a client-server application that requires to be deployed on two disti
 
 `./PDCi2b2 encryptCSV -f group.toml -a totalnum -i input.csv -o output.csv`
 
-`scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt .`
+3. Load the encrypted CSV file in the PostgreSQL database at the storage cloud provider server
+
+## Run Query
+
 
 
  github.com/lca1/unlynx/services/data/handle_data_test.go
