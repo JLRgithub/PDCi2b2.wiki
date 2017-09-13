@@ -42,7 +42,7 @@ PDCi2b2 is a client-server application that requires to be deployed on two disti
 3. Load the encrypted CSV file in the PostgreSQL database at the SCP server
 
 ## Run Query
-PDCi2b2 allows to run SQL aggregating queries of the form `SELECT SUM(totalnum) FROM table WHERE {location_cd}* AND {time}* AND {concept_cd}* GROUP BY *` on encrypted data stored in the database at the SCP server.
+PDCi2b2 allows to run SQL aggregate queries of the form `SELECT SUM(totalnum) FROM table WHERE {location_cd}* AND {time}* AND {concept_cd}* GROUP BY *` on encrypted data stored in the database at the SCP server.
 
 For example, to do so, execute on the client machine:
 
