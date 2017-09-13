@@ -1,7 +1,7 @@
 # Running PDCi2b2 
-PDCi2b2 is a client-server application to be deployed on two different cloud providers. The first cloud provider (also storage cloud provider - SCP) is responsible for storing encrypted aggregate-level i2b2 data. The second cloud provider (also proxy cloud provider - PCP) is responsible for helping SCP during the re-encryption phase.
+PDCi2b2 is a client-server application that requires to be deployed on two distinct and independent cloud providers. The first cloud provider (also storage cloud provider - SCP) is responsible for storing encrypted aggregate-level i2b2 data. The second cloud provider (also proxy cloud provider - PCP) is responsible for helping SCP during the re-encryption phase so that the query result is only .
 
-# Cloud Setup
+## Cloud Servers Setup
 1. Depending on the architecture and OS of the servers being used (default is amd64) execute:
 
 `./compileLinux.sh` or `./compileMac.sh` or `./compileWindows.sh`
@@ -16,11 +16,13 @@ PDCi2b2 is a client-server application to be deployed on two different cloud pro
 
 4. Create in your client machine (the one that will act as your client) a group.toml and append the content of all the public.toml files created during each setup.
 
-# Extraction Transformation and Loading (ETL) Phase  
+## Extraction Transformation and Loading (ETL) Phase  
 
-1. Depending on the architecture and OS of the servers being used (default is amd64) execute:
+1. Extract a CSV file from an i2b2 instance or generate a new one with the following columns (e.g., [testdata.csv](PDCi2b2/app/test_local_deployment/testdata.csv)):
 
-`./compileLinux.sh` or `./compileMac.sh` or `./compileWindows.sh`
+* _location_cd_: this column stores the code of the location at which aggregate-level data has been collected
+* _time_: this column stores the time unit of the data collection, which can be set at any interval (i.e., month, quarter, year) as long as the unit is consistent across the dataset;
+* concept_cd: 
 
 2. Copy the executable and example data files to each server
 
@@ -28,7 +30,6 @@ PDCi2b2 is a client-server application to be deployed on two different cloud pro
 
 `scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt .`
 
-NOTE. To generate random data just have a look at:
 
  github.com/lca1/unlynx/services/data/handle_data_test.go
 
