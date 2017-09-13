@@ -26,7 +26,7 @@ PDCi2b2 is a client-server application that requires to be deployed on two disti
 
 `./PDCi2b2 -d 1 server -c private.toml` (in debug mode)
 
-## Extraction Transformation and Loading (ETL) Phase  
+## Extraction Transformation and Loading (ETL)  
 
 1. Extract a CSV file from an i2b2 instance or generate a new one with the following columns (e.g., [testdata.csv](PDCi2b2/app/test_local_deployment/testdata.csv)):
 
