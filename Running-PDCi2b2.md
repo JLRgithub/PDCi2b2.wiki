@@ -56,6 +56,6 @@ What each flag stands for:
 * -l = location codes in the SQL-WHERE clause (a comma-separated list of location codes, e.g., `location1,location2`, is equivalent to the Boolean expression `location1 OR location2`);
 * -t = time frames in the SQL-WHERE clause (a comma-separated list of time frames, e.g., `time1,time2`, is equivalent to the Boolean expression `time1 OR time2`);
 * -c = concept codes in the SQL-WHERE clause (a comma-separated list of concept codes, e.g., `concept1,concept2`, is equivalent to the Boolean expression `concept1 OR concept2`);
-* -g = attributes in the SQL-GROUPBY clause. Possible values: 'location_cd', 'concept_cd', 'time'
+* -g = attributes in the SQL-GROUPBY clause. Possible values: `location_cd`, `concept_cd`, `time`
 * -o = output CSV FILE containing the query result
 
