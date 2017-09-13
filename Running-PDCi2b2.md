@@ -1,26 +1,26 @@
 # Running PDCi2b2 
-PDCi2b2 is a client-server application that requires to be deployed on two distinct and independent cloud providers. The first cloud provider (also storage cloud provider - SCP) is responsible for storing encrypted aggregate-level i2b2 data. The second cloud provider (also proxy cloud provider - PCP) is responsible for helping SCP during the re-encryption phase so that the query result can only be decrypted by the user. An example of a deployment (local) can be found at [test_local_deployment](https://github.com/JLRgithub/PDCi2b2/tree/master/app/test_local_deployment)
+PDCi2b2 is a client-server application that requires to be deployed on two distinct and independent cloud providers. The first cloud provider (also storage cloud provider - SCP) is responsible for storing encrypted aggregate-level i2b2 data. The second cloud provider (also proxy cloud provider - PCP) is responsible for helping SCP during the re-encryption phase so that the query result can only be decrypted by the user. An example of a deployment (local) can be found at [test_local_deployment](https://github.com/JLRgithub/PDCi2b2/tree/master/app/test_local_deployment).
 
 ## Cloud Servers Setup
 1. Depending on the architecture and OS of the servers being used (default is amd64) build the PDCi2b2 executable:
 
 `./compileLinux.sh` or `./compileMac.sh` or `./compileWindows.sh`
  
-2. Copy the executable to each cloud server (both SCP and PCP)
+2. Copy the executable to each cloud server (both SCP and PCP):
 
 `scp $GOPATH/src/github.com/JLRgithub/PDCi2b2/app/PDCi2b2 .`
 
-3. Copy the database configuration (_db.toml_) to the SCP sever and update the parameters' values according to your own database settings
+3. Copy the database configuration (_db.toml_) to the SCP sever and update the parameters' values according to your own database settings:
 
 `scp $GOPATH/src/github.com/JLRgithub/PDCi2b2/app/db.toml .`
 
-4. For each server run a "server setup" and follow the installation guide
+4. For each server run a "server setup" and follow the installation guide:
 
 `./PDCi2b2 server setup`
 
 5. Create in your client machine (the one that will act as your client) a group.toml and append the content of all the public.toml files created during each setup.
 
-6. Start each cloud server
+6. Start each cloud server:
 
 `./PDCi2b2 server -c private.toml` or..
 
@@ -39,7 +39,7 @@ PDCi2b2 is a client-server application that requires to be deployed on two disti
 
 `./PDCi2b2 encryptCSV -f group.toml -a totalnum -i input.csv -o output.csv`
 
-3. Load the encrypted CSV file in the PostgreSQL database at the SCP server
+3. Load the encrypted CSV file in the PostgreSQL database at the SCP server.
 
 ## Run Query
 PDCi2b2 allows to run SQL aggregate queries of the form `SELECT SUM(totalnum) FROM table WHERE {location_cd}* AND {time}* AND {concept_cd}* GROUP BY *` on encrypted data stored in the database at the SCP server.
