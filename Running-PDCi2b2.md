@@ -10,7 +10,7 @@ PDCi2b2 is a client-server application that requires to be deployed on two disti
 
 `scp $GOPATH/src/github.com/JLRgithub/PDCi2b2/app/PDCi2b2 .`
 
-3. Copy the database configuration (_db.toml_) to the SCP sever and modify it according to your own database settings
+3. Copy the database configuration (_db.toml_) to the SCP sever and update the parameters' values according to your own database settings
 
 `scp $GOPATH/src/github.com/JLRgithub/PDCi2b2/app/db.toml .`
 
