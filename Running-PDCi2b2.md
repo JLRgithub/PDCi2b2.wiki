@@ -1,9 +1,26 @@
 # Running PDCi2b2 
-PDCi2b2 is a client-server application to be deployed on two different cloud providers. The first cloud provider (also storage cloud provider) is responsible for storing encrypted aggregate-level i2b2 data. The second cloud provider (also proxy cloud provider) is responsible for helping the storage cloud provider in the   
+PDCi2b2 is a client-server application to be deployed on two different cloud providers. The first cloud provider (also storage cloud provider - SCP) is responsible for storing encrypted aggregate-level i2b2 data. The second cloud provider (also proxy cloud provider - PCP) is responsible for helping SCP during the re-encryption phase.
 
-1. Depending on the architecture of the linux servers being used (default is amd64) execute:
+# Cloud Setup
+1. Depending on the architecture and OS of the servers being used (default is amd64) execute:
 
-`./compileLinux.sh` or 
+`./compileLinux.sh` or `./compileMac.sh` or `./compileWindows.sh`
+ 
+2. Copy the executable to each cloud server (both SCP and PCP)
+
+`scp $GOPATH/src/github.com/JLRgithub/PDCi2b2/app/PDCi2b2 .`
+
+3. For each server run a "server setup" and follow the installation guide
+
+`./PDCi2b2 server setup`
+
+4. Create in your client machine (the one that will act as your client) a group.toml and append the content of all the public.toml files created during each setup.
+
+# Extraction Transformation and Loading (ETL) Phase  
+
+1. Depending on the architecture and OS of the servers being used (default is amd64) execute:
+
+`./compileLinux.sh` or `./compileMac.sh` or `./compileWindows.sh`
 
 2. Copy the executable and example data files to each server
 
