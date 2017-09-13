@@ -16,17 +16,24 @@ PDCi2b2 is a client-server application that requires to be deployed on two disti
 
 4. Create in your client machine (the one that will act as your client) a group.toml and append the content of all the public.toml files created during each setup.
 
+5. Start each cloud server
+
+`./PDCi2b2 server -c private.toml` or..
+
+`./PDCi2b2 -d 1 server -c private.toml` (in debug mode)
+
 ## Extraction Transformation and Loading (ETL) Phase  
 
 1. Extract a CSV file from an i2b2 instance or generate a new one with the following columns (e.g., [testdata.csv](PDCi2b2/app/test_local_deployment/testdata.csv)):
 
-* _location_cd_: this column stores the code of the location at which aggregate-level data has been collected
-* _time_: this column stores the time unit of the data collection, which can be set at any interval (i.e., month, quarter, year) as long as the unit is consistent across the dataset;
-* concept_cd: 
+* _location_cd_: this column stores the code of the location _X_ at which aggregate-level data has been collected
+* _time_: this column stores the time unit _Y_ of the data collection, which can be set at any interval (i.e., month, quarter, year) as long as the unit is consistent across the dataset;
+* _concept_cd_: this column stores the ontology code _Z_, e.g., a clinical condition, a medication, a lab result, a procedure, etc.;
+* _totalnum_: this column stores the number of patients at location _X_ and time unit _Y_ who have an observation specified by the ontology concept _Z_.
 
-2. Copy the executable and example data files to each server
+2. Encrypt the extracted (or generated) CSV file (_input.csv_) in order to obtain another csv file as output (_output.csv_):
 
-`scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx .`
+`./PDCi2b2 encryptCSV -f group.toml -a totalnum -i input.csv -o output.csv`
 
 `scp $GOPATH/github.com/lca1/unlynx/app/default/unlynx_test_data.txt .`
 
