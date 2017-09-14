@@ -1,16 +1,16 @@
 # Running PDCi2b2 
-PDCi2b2 is a client-server application that requires to be deployed on two distinct and independent cloud providers. The first cloud provider (also storage cloud provider - SCP) is responsible for storing encrypted aggregate-level i2b2 data. The second cloud provider (also proxy cloud provider - PCP) is responsible for helping SCP during the re-encryption phase so that the query result can only be decrypted by the user. An example of a deployment (local) can be found at [test_local_deployment](https://github.com/JLRgithub/PDCi2b2/tree/master/app/test_local_deployment).
+PDCi2b2 is a client-server application that requires to be deployed on two distinct and independent servers (e.g., two instances in two distinct cloud providers). The first server (also storage provider) is responsible for storing encrypted aggregate-level i2b2 data. The second server (also proxy) is responsible for helping the storage provider during the re-encryption phase so that the query result can only be decrypted by the user. An example of a deployment (local) can be found at [test_local_deployment](https://github.com/JLRgithub/PDCi2b2/tree/master/app/test_local_deployment).
 
-## Cloud Servers Setup
+## Servers Setup
 1. Depending on the architecture and OS of the servers being used (default is amd64) build the PDCi2b2 executable:
 
 `./compileLinux.sh` or `./compileMac.sh` or `./compileWindows.sh`
  
-2. Copy the executable to each cloud server (both SCP and PCP):
+2. Copy the executable to each of the two servers:
 
 `scp $GOPATH/src/github.com/JLRgithub/PDCi2b2/app/PDCi2b2 .`
 
-3. Copy the database configuration (_db.toml_) to the SCP sever and update the parameters' values according to your own database settings:
+3. Copy the database configuration (_db.toml_) to the storage provider (same path of the executable) and update the parameters' values according to your own database settings:
 
 `scp $GOPATH/src/github.com/JLRgithub/PDCi2b2/app/db.toml .`
 
@@ -20,7 +20,7 @@ PDCi2b2 is a client-server application that requires to be deployed on two disti
 
 5. Create in your client machine (the one that will act as your client) a group.toml and append the content of all the public.toml files created during each setup.
 
-6. Start each cloud server:
+6. Start each server:
 
 `./PDCi2b2 server -c private.toml` or..
 
